@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-13",
+  "ciRun": 49005175096,
+  "sourceRepository": "gmono/html-world-pc-note-v1-source",
+  "sourcePrivate": true,
+  "sourceCommit": "b4e6b3c614debce4fd34c57dd884efec1f5bfba9",
+  "platforms": {
+    "android": {
+      "file": "pc-note-1.0.0-android-arm64.apk",
+      "version": "1.0.0",
+      "sourceCommit": "b4e6b3c614debce4fd34c57dd884efec1f5bfba9",
+      "bytes": 15501576,
+      "sha256": "b1b0ec8dc21eab2b81ea51b6ab87c76c26bf82cf6c1ff4302d0760d86f67a278",
+      "unsignedSha256": "c1abe8770345a56e89cb756002d560ed09081a7264c602fb4e2c17ef8a8df7ae",
+      "bundleIdentifier": "app.htmlworld.pcnote",
+      "architecture": "arm64-v8a",
+      "signatureVerified": true,
+      "alignment16KiBVerified": true,
+      "nativePluginIncluded": true,
+      "debuggable": false,
+      "physicalDeviceTested": false
+    },
+    "ios": {
+      "status": "building"
+    }
+  }
+}
