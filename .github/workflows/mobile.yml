@@ -6,6 +6,11 @@ on:
         description: 私有源码完整提交 SHA
         type: string
         required: true
+      platform:
+        description: 构建目标
+        type: choice
+        options: [all, android, iphone]
+        default: all
 permissions:
   contents: read
 env:
@@ -13,7 +18,7 @@ env:
   PIPELINE_COMMIT: ${{ github.sha }}
 jobs:
   android:
-    if: github.repository == 'gmono/html-world-pc-note-v1' && github.actor == github.repository_owner
+    if: github.repository == 'gmono/html-world-pc-note-v1' && github.actor == github.repository_owner && (inputs.platform == 'all' || inputs.platform == 'android')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -48,7 +53,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   iphone:
-    if: github.repository == 'gmono/html-world-pc-note-v1' && github.actor == github.repository_owner
+    if: github.repository == 'gmono/html-world-pc-note-v1' && github.actor == github.repository_owner && (inputs.platform == 'all' || inputs.platform == 'iphone')
     runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
