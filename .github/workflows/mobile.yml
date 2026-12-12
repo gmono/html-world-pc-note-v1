@@ -1,0 +1,76 @@
+name: PC Note 手机成品
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: 私有源码完整提交 SHA
+        type: string
+        required: true
+permissions:
+  contents: read
+env:
+  SOURCE_COMMIT: ${{ inputs.source_ref }}
+  PIPELINE_COMMIT: ${{ github.sha }}
+jobs:
+  android:
+    if: github.repository == 'gmono/html-world-pc-note-v1' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: 核对固定源码
+        shell: bash
+        run: '[[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          repository: gmono/html-world-pc-note-v1-source
+          ref: ${{ inputs.source_ref }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          persist-credentials: false
+          show-progress: false
+          path: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - name: 执行私有构建与验证
+        run: bash source/pc-note/v1/release/ci.sh android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pc-note-android-arm64
+          path: source/tmp/pc-note-release/android/
+          if-no-files-found: error
+          retention-days: 14
+  iphone:
+    if: github.repository == 'gmono/html-world-pc-note-v1' && github.actor == github.repository_owner
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - name: 核对固定源码
+        shell: bash
+        run: '[[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          repository: gmono/html-world-pc-note-v1-source
+          ref: ${{ inputs.source_ref }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          persist-credentials: false
+          show-progress: false
+          path: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: 执行私有构建与验证
+        run: bash source/pc-note/v1/release/ci.sh ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pc-note-iphone-arm64-unsigned
+          path: source/tmp/pc-note-release/ios/
+          if-no-files-found: error
+          retention-days: 14
