@@ -22,7 +22,25 @@
       "physicalDeviceTested": false
     },
     "ios": {
-      "status": "building"
+      "file": "pc-note-1.0.0-iphone-arm64.ipa",
+      "version": "1.0.0",
+      "sourceCommit": "b4e6b3c614debce4fd34c57dd884efec1f5bfba9",
+      "bytes": 3252934,
+      "sha256": "9f3496055dc0208200b5680e044b6c1fa06e052f9cc92bdb58cafb60afb2ff9f",
+      "unsignedSha256": "169b3603ddae1042ac180294b9066521f18907fe3117b818807f517d2fc61cb5",
+      "bundleIdentifier": "app.radish180.sapodilla7205",
+      "displayName": "PC Note",
+      "architecture": "arm64",
+      "minimumOS": "15.0",
+      "registeredDeviceCount": 1,
+      "profileExpiration": "2027-10-13T16:47:18.000Z",
+      "cmsSignatureVerified": true,
+      "codePagesChecked": 1746,
+      "resourceHashesChecked": 14,
+      "materialsUnchanged": true,
+      "physicalDeviceTested": false
     }
-  }
+  },
+  "ciCompleted": true,
+  "physicalDeviceTested": false
 }
