@@ -1,0 +1,15 @@
+{
+  "file": "pc-note-1.0.1-android-arm64.apk",
+  "version": "1.0.1",
+  "sourceCommit": "600f1ae1b436e7d84bf70e4dc1e8114102e9b8e9",
+  "bytes": 15673608,
+  "sha256": "2ed52270e86adc542ed0a0f0ab0fbd1f6157555356f5d180abb1e287c4229473",
+  "unsignedSha256": "806508ac515a7e6839c6828f6b40e076fe16112a5888f14f219c0118cb1d63a3",
+  "bundleIdentifier": "app.htmlworld.pcnote",
+  "architecture": "arm64-v8a",
+  "signatureVerified": true,
+  "alignment16KiBVerified": true,
+  "nativePluginIncluded": true,
+  "debuggable": false,
+  "physicalDeviceTested": false
+}

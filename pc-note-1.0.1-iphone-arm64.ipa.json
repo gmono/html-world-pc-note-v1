@@ -1,0 +1,19 @@
+{
+  "file": "pc-note-1.0.1-iphone-arm64.ipa",
+  "version": "1.0.1",
+  "sourceCommit": "600f1ae1b436e7d84bf70e4dc1e8114102e9b8e9",
+  "bytes": 3294116,
+  "sha256": "ee1929691c9349674261d48025080969fe9e5c101e7b52219135fb4e712ffcf0",
+  "unsignedSha256": "3dca99fa0d77e6c77d1de47606023a5eb6c6c00d2812e459966b068fff795577",
+  "bundleIdentifier": "app.radish180.sapodilla7205",
+  "displayName": "PC Note",
+  "architecture": "arm64",
+  "minimumOS": "15.0",
+  "registeredDeviceCount": 1,
+  "profileExpiration": "2027-10-13T16:47:18.000Z",
+  "cmsSignatureVerified": true,
+  "codePagesChecked": 1774,
+  "resourceHashesChecked": 14,
+  "materialsUnchanged": true,
+  "physicalDeviceTested": false
+}
